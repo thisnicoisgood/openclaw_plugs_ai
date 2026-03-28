@@ -1,0 +1,20 @@
+{
+  "host": "host-b",
+  "description": "B 主机 — 代码分析与审查集群",
+  "agents": [
+    {
+      "id": "ba",
+      "name": "Ba",
+      "description": "通用助手，处理日常问答、信息查询和简单文本任务",
+      "capabilities": ["general", "chat", "writing"],
+      "tags": ["通用", "写作", "问答"]
+    },
+    {
+      "id": "bb",
+      "name": "Bb",
+      "description": "代码审查专家，擅长分析登录逻辑、权限系统、身份验证流程和安全漏洞排查",
+      "capabilities": ["code_review", "auth_analysis", "security_audit"],
+      "tags": ["代码", "登录", "权限", "安全", "审查"]
+    }
+  ]
+}

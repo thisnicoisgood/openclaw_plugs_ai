@@ -1,0 +1,37 @@
+// Host A 的 openclaw.json 片段（发起方配置）
+// 合并到 ~/.openclaw/openclaw.json 中
+{
+  plugins: {
+    enabled: true,
+    load: {
+      // 插件目录，安装后修改为实际路径
+      paths: ["~/.openclaw/extensions/openclaw-bridge"],
+    },
+    entries: {
+      "openclaw-bridge": {
+        enabled: true,
+        config: {
+          remoteHosts: {
+            // 每台远端主机一个条目
+            "host-b": {
+              baseUrl: "https://nico666.dpdns.org",
+              token: "8df75ad51b8b0d1da648de7e36a7458b8c8695a67cc698fa",
+            },
+            // 如需添加更多远端主机：
+            // "host-c": {
+            //   baseUrl: "https://host-c.example.com",
+            //   token: "host-c-token-here",
+            // },
+          },
+        },
+      },
+    },
+  },
+
+  // 技能加载配置（使 Aa/Ab 能使用 remote-agent-bridge skill）
+  skills: {
+    load: {
+      extraDirs: ["~/.openclaw/extensions/openclaw-bridge/skills"],
+    },
+  },
+}

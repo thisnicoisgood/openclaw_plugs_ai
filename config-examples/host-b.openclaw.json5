@@ -1,0 +1,28 @@
+// Host B 的 openclaw.json 片段（执行方配置）
+// 合并到 ~/.openclaw/openclaw.json 中
+{
+  plugins: {
+    enabled: true,
+    load: {
+      paths: ["~/.openclaw/extensions/openclaw-bridge"],
+    },
+    entries: {
+      "openclaw-bridge": {
+        enabled: true,
+        config: {
+          // 自动发现本机 agents 的职能描述（无需手动维护 agent-registry.json）
+          // selfBaseUrl 默认为 http://127.0.0.1:18789，与 OpenClaw 默认端口一致
+          selfBaseUrl: "http://127.0.0.1:18789",
+          // selfToken：本机 gateway 的 Bearer token（同 gateway.auth.token 配置项）
+          selfToken: "your-local-gateway-token",
+        },
+      },
+    },
+  },
+}
+
+// 说明：
+// - 插件启动时若找不到 ~/.openclaw/agent-registry.json，会自动调用本机每个 agent
+//   询问「你的名字和职能是什么」，将回答作为描述暴露给 Host A
+// - 自动发现结果缓存于 ~/.openclaw/agent-registry.auto.json，有效期 30 分钟
+// - 如需精确控制描述内容，手动创建 agent-registry.json 优先级更高

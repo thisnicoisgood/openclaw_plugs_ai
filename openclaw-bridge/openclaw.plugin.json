@@ -1,0 +1,6 @@
+{
+  "name": "openclaw-bridge",
+  "version": "1.0.0",
+  "description": "Cross-host agent communication bridge — lets agents on Host A delegate tasks to agents on Host B",
+  "main": "src/index.js"
+}
